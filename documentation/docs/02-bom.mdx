@@ -27,6 +27,8 @@ Le budget transmis distingue le miroir et la borne tablette. Les prix sont ceux 
 
 Cadre imprimé en 3D avec une LED RGB, dans une configuration prototype à budget minimum.
 
+[Voir les photos des composants reçus pour le miroir](#composants-recus).
+
 | Lot           | Composant                    | Spécification                                             |     Qté |   Total | Priorité    | Rôle                            | Source                                                                                                            |
 | ------------- | ---------------------------- | --------------------------------------------------------- | ------: | ------: | ----------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | Électronique  | ESP32-S3-CAM N16R8 + OV5640  | 16 MB Flash, 8 MB PSRAM, Wi-Fi/BLE, caméra 5 MP autofocus |       1 | 17,99 € | Obligatoire | Contrôle, capture et Wi-Fi      | [Atelier de la Robotique](https://www.atelierdelarobotique.fr/produit/esp32-s3-cam-n16r8-avec-camera-ov5640-5-mp) |
@@ -48,6 +50,51 @@ Cadre imprimé en 3D avec une LED RGB, dans une configuration prototype à budge
 | NFC           | Cartes RFID vierges          | Lot de 10, MIFARE 13,56 MHz                               |       1 |  3,49 € | Obligatoire | Cartes clients de test          | [AliExpress](https://fr.aliexpress.com/item/1005005580896599.html)                                                |
 
 **Total miroir : 63,55 €**
+
+### Les composants reçus {/* #composants-recus */}
+
+Lors des [premiers relevés](./03-releves-dimensionnels.md), nous avions déjà le lecteur de badge RC522 et la carte NFC. Pour tester la prise de vue, il a fallu attendre l’arrivée de la deuxième carte ESP32.
+
+<div className="media-grid media-grid--two photos-montage">
+  <figure>
+    <a href="/img/components/reception/esp32-c6.jpg"><img src="/img/components/reception/esp32-c6.jpg" alt="Première carte posée sur la table, avec la référence ESP32-C6 visible sur le boîtier métallique." loading="lazy" /></a>
+    <figcaption><strong>Première carte reçue, ESP32-C6.</strong> Ce modèle n’avait pas de prise pour la nappe de notre caméra.</figcaption>
+  </figure>
+  <figure>
+    <a href="/img/components/reception/esp32-s3-camera.jpg"><img src="/img/components/reception/esp32-s3-camera.jpg" alt="ESP32-S3 tenu en main, avec l’objectif et sa nappe engagée dans le connecteur de la carte." loading="lazy" /></a>
+    <figcaption><strong>Carte reçue ensuite, ESP32-S3.</strong> C’est celle que nous avons montée sur la plaque d’essai pour photographier les essayages.</figcaption>
+  </figure>
+</div>
+
+<details>
+<summary>Voir la caméra, la plaque d’essai, le lecteur de badge, la LED et le buzzer</summary>
+
+<div className="media-grid photos-montage">
+  <figure>
+    <a href="/img/components/reception/camera-sur-nappe.jpg"><img src="/img/components/reception/camera-sur-nappe.jpg" alt="Objectif de la caméra et nappe souple orange, avant raccordement à l’ESP32." loading="lazy" /></a>
+    <figcaption><strong>Caméra.</strong> Sa nappe souple se branche sur l’ESP32-S3.</figcaption>
+  </figure>
+  <figure>
+    <a href="/img/components/reception/breadboard.jpg"><img src="/img/components/reception/breadboard.jpg" alt="Plaque d’essai blanche encore entière, avec deux groupes de rangées de part et d’autre d’une rainure." loading="lazy" /></a>
+    <figcaption><strong>Plaque d’essai (breadboard).</strong> Elle accueille les broches des composants et les fils de connexion.</figcaption>
+  </figure>
+  <figure>
+    <a href="/img/components/reception/lecteur-rc522.jpg"><img src="/img/components/reception/lecteur-rc522.jpg" alt="Module bleu portant la référence RFID-RC522, avec son antenne dessinée sur le circuit." loading="lazy" /></a>
+    <figcaption><strong>Lecteur RC522.</strong> C’est la pièce devant laquelle on présente le badge.</figcaption>
+  </figure>
+  <figure>
+    <a href="/img/components/reception/led-rgb.jpg"><img src="/img/components/reception/led-rgb.jpg" alt="LED transparente à quatre pattes." loading="lazy" /></a>
+    <figcaption><strong>LED RGB.</strong> Ce voyant change de couleur pendant l’essayage.</figcaption>
+  </figure>
+  <figure>
+    <a href="/img/components/reception/buzzer.jpg"><img src="/img/components/reception/buzzer.jpg" alt="Petit buzzer cylindrique noir avec le repère de polarité sur le dessus." loading="lazy" /></a>
+    <figcaption><strong>Buzzer.</strong> Il émet les bips du compte à rebours.</figcaption>
+  </figure>
+</div>
+
+</details>
+
+[Voir la disposition des composants sur le gabarit en papier](./04-esquisses-papier.md#gabarit-papier).
 
 ## Borne tablette
 

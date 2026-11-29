@@ -12,14 +12,14 @@ import TabItem from '@theme/TabItem';
 
 ## À la réception des composants
 
-Nous avions déjà imprimé le premier socle du miroir à partir des [dimensions relevées sur les fiches fournisseurs](./03-releves-dimensionnels.md). Une erreur de référence a retardé la réception de l’ESP32 avec caméra. Une fois les composants en main, nous les avons remesurés. Les dimensions prévues pour les loger ne correspondaient pas à celles des pièces reçues. Nous avons quand même utilisé ce premier socle pour essayer le montage.
+Nous avions déjà imprimé le premier socle du miroir à partir des [dimensions relevées sur les fiches fournisseurs](./03-releves-dimensionnels.md). La première carte reçue, un ESP32-C6, n’avait pas le connecteur pour la caméra. Nous avons donc attendu l’ESP32-S3, visible sur les [photos des deux cartes](./02-bom.mdx#composants-recus). Une fois les composants en main, nous les avons remesurés. Les dimensions prévues pour les loger ne correspondaient pas à celles des pièces reçues. Nous avons quand même utilisé ce premier socle pour essayer le montage.
 
 <Tabs defaultValue="v1" queryString="version">
 <TabItem value="v1" label="V1">
 
 ## Faire tenir la carte, les fils et la caméra
 
-Les broches de l’ESP32 étaient trop fines et trop courtes pour y raccorder directement nos fils Dupont. Nous avons donc essayé une plaque d’essai sans soudure, aussi appelée *breadboard*. Sur la première photo ci-dessous, la plaque est encore entière. Nous l’avons ensuite coupée en deux et avons écarté les deux moitiés. Chaque rangée de broches de l’ESP32 repose ainsi sur une moitié de la plaque. Les fils restent accessibles sur les côtés et l’espace libre au centre accueille la caméra.
+Les broches de l’ESP32-S3 étaient trop fines et trop courtes pour y raccorder directement nos fils Dupont. Nous avons donc essayé une plaque d’essai sans soudure, aussi appelée *breadboard*. Sur la première photo ci-dessous, la plaque est encore entière. Nous l’avons ensuite coupée en deux et avons écarté les deux moitiés. Chaque rangée de broches de l’ESP32 repose ainsi sur une moitié de la plaque. Les fils restent accessibles sur les côtés et l’espace libre au centre accueille la caméra.
 
 <div className="media-grid media-grid--two photos-montage">
   <figure>
