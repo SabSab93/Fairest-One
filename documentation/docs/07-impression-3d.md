@@ -42,13 +42,10 @@ Nous avons conçu le premier socle à partir des dimensions disponibles avant la
 
 ### Pièces imprimées
 
-<div className="media-grid media-grid--two photos-montage">
-  <div className="media-placeholder"><span>PHOTO À AJOUTER</span><strong>Impression en cours</strong></div>
-  <figure>
-    <a href="/img/montage/v1-avant-decoupe.jpg"><img src="/img/montage/v1-avant-decoupe.jpg" alt="Premier socle imprimé avec le lecteur de carte, les fils et la plaque d’essai encore entière." /></a>
-    <figcaption>Premier essai de disposition des composants sur le socle V1 après impression.</figcaption>
-  </figure>
-</div>
+<figure className="photos-montage margin-horiz--none text--center">
+  <a href="/img/montage/v1-avant-decoupe.jpg"><img src="/img/montage/v1-avant-decoupe.jpg" alt="Premier socle imprimé avec le lecteur de carte, les fils et la plaque d’essai encore entière." /></a>
+  <figcaption>Premier essai de disposition des composants sur le socle V1 après impression.</figcaption>
+</figure>
 
 ### Complications rencontrées
 
@@ -72,10 +69,13 @@ Valérie a imprimé les trois pièces en une seule fois. On distingue sur le pla
 ### Pièces imprimées
 
 <div className="media-grid media-grid--two photos-montage">
-  <div className="media-placeholder"><span>PHOTO À AJOUTER</span><strong>Impression en cours</strong></div>
   <figure>
     <a href="/img/montage/v2-socle-et-pieds.jpg"><img src="/img/montage/v2-socle-et-pieds.jpg" alt="Vue intérieure du socle V2 posé à plat avec ses deux pieds à côté." /></a>
     <figcaption>Les trois pièces de la V2 avant assemblage.</figcaption>
+  </figure>
+  <figure>
+    <a href="/img/montage/v2-sur-pieds.jpg"><img src="/img/montage/v2-sur-pieds.jpg" alt="Plaque noire du miroir V2 maintenue verticalement par un pied de chaque côté." /></a>
+    <figcaption>Le socle V2 en position verticale sur ses deux supports.</figcaption>
   </figure>
 </div>
 
