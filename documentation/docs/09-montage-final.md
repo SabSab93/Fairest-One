@@ -1,40 +1,68 @@
 ---
 title: Montage et assemblage
 sidebar_position: 10
-description: Assemblage final du miroir connecté et de la borne.
+hide_table_of_contents: true
+description: Du premier essai sur le socle imprimé à la deuxième version sur pieds.
 ---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
 # Montage et assemblage
 
-## Préparation des éléments
+## À la réception des composants
 
-<div className="media-grid">
-  <div className="media-placeholder"><span>PHOTO À AJOUTER</span><strong>Pièces avant montage</strong></div>
-  <div className="media-placeholder"><span>PHOTO À AJOUTER</span><strong>Électronique préparée</strong></div>
-  <div className="media-placeholder"><span>PHOTO À AJOUTER</span><strong>Câblage</strong></div>
+Nous avions déjà imprimé le premier socle du miroir à partir des [dimensions relevées sur les fiches fournisseurs](./03-releves-dimensionnels.md). Une erreur de référence a retardé la réception de l’ESP32 avec caméra. Une fois les composants en main, nous les avons remesurés. Les dimensions prévues pour les loger ne correspondaient pas à celles des pièces reçues. Nous avons quand même utilisé ce premier socle pour essayer le montage.
+
+<Tabs defaultValue="v1" queryString="version">
+<TabItem value="v1" label="V1">
+
+## Faire tenir la carte, les fils et la caméra
+
+Les broches de l’ESP32 étaient trop fines et trop courtes pour y raccorder directement nos fils Dupont. Nous avons donc essayé une plaque d’essai sans soudure, aussi appelée *breadboard*. Sur la première photo ci-dessous, la plaque est encore entière. Nous l’avons ensuite coupée en deux et avons écarté les deux moitiés. Chaque rangée de broches de l’ESP32 repose ainsi sur une moitié de la plaque. Les fils restent accessibles sur les côtés et l’espace libre au centre accueille la caméra.
+
+<div className="media-grid media-grid--two photos-montage">
+  <figure>
+    <a href="/img/montage/v1-avant-decoupe.jpg"><img src="/img/montage/v1-avant-decoupe.jpg" alt="Premier socle avec la plaque d’essai entière, les fils Dupont et le lecteur RC522 bleu." /></a>
+    <figcaption>Premier essai de disposition, avant la découpe de la plaque.</figcaption>
+  </figure>
+  <figure>
+    <a href="/img/montage/v1-apres-decoupe.jpg"><img src="/img/montage/v1-apres-decoupe.jpg" alt="ESP32 retourné à cheval sur les deux moitiés de la plaque, avec les fils répartis de part et d’autre." /></a>
+    <figcaption>Fin du montage V1. L’écartement des deux moitiés laisse la place à la caméra sur le support.</figcaption>
+  </figure>
 </div>
 
-## Étapes d'assemblage
+Nous avons placé les composants sur le socle, puis utilisé un fer à souder pour agrandir les ouvertures du buzzer et de la lampe afin que chacun puisse entrer dans son logement.
 
-1. **Étape à renseigner** — Photo et explication.
-2. **Étape à renseigner** — Photo et explication.
-3. **Étape à renseigner** — Photo et explication.
-4. **Étape à renseigner** — Photo et explication.
+### Retrouver les numéros des broches
 
-## Prototype assemblé
+Une fois la carte retournée sur son support, nous ne pouvions plus lire les numéros imprimés sur l’ESP32. Nous avons dessiné les deux rangées sur papier et reporté les numéros dans le sens du montage. Ce dessin nous a servi à retrouver la bonne broche au moment de brancher chaque fil.
 
-<div className="media-placeholder media-placeholder--panorama"><span>PHOTO FINALE À AJOUTER</span><strong>Fairest One assemblé</strong></div>
+[![Dessin de la carte retournée, avec les numéros manuscrits le long des deux rangées de broches.](/img/montage/v1-repere-broches.jpg)](/img/montage/v1-repere-broches.jpg)
 
-## Complications rencontrées
+Les raccordements de la LED, du buzzer et du lecteur RC522 sont détaillés dans [le programme Arduino de l’ESP32-S3-CAM](./10-programme-arduino.md).
 
-<div className="content-placeholder content-placeholder--wide">
-  <span className="content-placeholder__label">EMPLACEMENT EXPLICATION</span>
-  <strong>Décrire ici les difficultés du montage final</strong>
+</TabItem>
+<TabItem value="v2" label="V2">
+
+## Reprendre le socle à partir des pièces réelles
+
+Pour la deuxième version, nous avons redimensionné les logements à partir des mesures prises directement sur les composants. Nous avons aussi ajouté deux pieds pour que le socle tienne debout. La vue intérieure montre les nouveaux emplacements. La vue de face montre comment les pieds portent la plaque.
+
+<div className="media-grid media-grid--two photos-montage">
+  <figure>
+    <a href="/img/montage/v2-socle-et-pieds.jpg"><img src="/img/montage/v2-socle-et-pieds.jpg" alt="Intérieur du socle V2 posé à plat avec ses logements, ses ouvertures et les deux pieds à côté." /></a>
+    <figcaption>Les pièces de la V2, avant la mise sur pieds.</figcaption>
+  </figure>
+  <figure>
+    <a href="/img/montage/v2-sur-pieds.jpg"><img src="/img/montage/v2-sur-pieds.jpg" alt="Plaque noire du miroir V2 maintenue verticalement par un pied de chaque côté." /></a>
+    <figcaption>Le socle V2 en position verticale sur ses deux supports.</figcaption>
+  </figure>
 </div>
 
-## Ce qui était intéressant
+### Montage des composants
 
-<div className="content-placeholder content-placeholder--wide">
-  <span className="content-placeholder__label">EMPLACEMENT EXPLICATION</span>
-  <strong>Décrire ici les observations et apprentissages du montage</strong>
-</div>
+Le montage des composants sur ce deuxième socle reste à faire.
+
+</TabItem>
+</Tabs>

@@ -185,6 +185,116 @@ table td {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.photos-montage figure {
+  margin: 0;
+}
+
+.photos-montage img {
+  max-width: 100%;
+  margin: 0 auto 10px;
+}
+
+.photos-montage figcaption {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.parcours-comparaison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
+  gap: 24px;
+}
+
+.parcours-comparaison h2 {
+  margin: 16px 0 10px;
+}
+
+.parcours-comparaison img {
+  width: 100%;
+  max-width: 365px;
+  height: auto;
+  max-height: none;
+  margin: 0 auto;
+}
+
+.theme-doc-markdown .lien-glossaire {
+  color: #17566a;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+}
+
+.theme-doc-markdown .lien-glossaire:hover,
+.theme-doc-markdown .lien-glossaire:focus-visible {
+  color: #103d4b;
+  text-decoration-style: solid;
+}
+
+.lien-glossaire:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.lien-glossaire-fleche {
+  font-size: 0.75em;
+}
+
+.repere-glossaire {
+  border-left: 3px solid #17566a;
+  padding-left: 0.75rem;
+  color: #414a49;
+  font-size: 0.88rem;
+}
+
+.guide-miroir table {
+  display: table;
+  table-layout: fixed;
+  font-size: 0.94rem;
+}
+
+.guide-miroir th,
+.guide-miroir td {
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.guide-miroir th:first-child {
+  width: 35%;
+}
+
+.guide-parcours th:first-child {
+  width: 5.7rem;
+}
+
+.definitions-miroir {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1fr) minmax(0, 2fr);
+}
+
+.definitions-miroir dt,
+.definitions-miroir dd {
+  margin: 0;
+  padding: 0.85rem 0.6rem;
+  border-bottom: 1px solid #d2cfc7;
+}
+
+.definitions-miroir dt {
+  font-weight: 650;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 1.5rem);
+}
+
+.definitions-miroir dt:target,
+.definitions-miroir dt:target + dd {
+  background: #e0eef2;
+  color: #103d4b;
+}
+
+@media (max-width: 600px) {
+  .definitions-miroir { display: block; }
+  .definitions-miroir dt { border-bottom: 0; padding-bottom: 0.15rem; }
+  .definitions-miroir dd { padding-top: 0.15rem; }
+}
+
 .media-placeholder {
   min-height: 230px;
   display: flex;

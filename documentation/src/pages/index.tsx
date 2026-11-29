@@ -24,6 +24,12 @@ const chapters = [
     text: 'Imprimer, câbler, programmer puis documenter l’assemblage du miroir.',
     link: '/construction/impression-3d',
   },
+  {
+    number: '04',
+    title: 'Utiliser le miroir',
+    text: 'Démarrer le miroir en Wi-Fi et suivre un essayage sur Android ou iPhone.',
+    link: '/construction/mise-en-route',
+  },
 ];
 
 export default function Home(): ReactNode {

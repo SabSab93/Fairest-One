@@ -53,3 +53,7 @@ La carte NFC mesure 85 × 54 mm. Le module RFID-RC522 mesure 60 × 40 mm : cette
 Le relevé fournisseur indique un boîtier de 4,8 mm de largeur et 5,5 mm de hauteur.
 
 ![Dimensions et brochage de la LED RGB 5 mm](/img/components/led-rgb-dimensions.png)
+
+## Après la réception
+
+La comparaison avec les pièces en main nous a conduits à reprendre le socle. Les essais sur la première impression et la version corrigée sur pieds sont présentés dans [le journal de montage](./09-montage-final.md).
