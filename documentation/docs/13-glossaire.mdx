@@ -1,0 +1,79 @@
+---
+title: Glossaire du miroir
+sidebar_position: 14
+description: Les mots du miroir connecté expliqués à partir des gestes, des composants et des écrans du prototype.
+---
+
+# Glossaire du miroir
+
+Quand vous ouvrez une définition depuis un guide, celui-ci reste ouvert dans l’onglet précédent. Fermez l’onglet du glossaire pour reprendre votre lecture au même endroit.
+
+## Utiliser le badge et les photos
+
+<dl className="definitions-miroir">
+  <dt id="badge">Badge</dt>
+  <dd>Carte que vous présentez à un lecteur. Le projet associe son identifiant à votre e-mail pour retrouver vos photos. L’e-mail est conservé dans la base de données.</dd>
+  <dt id="nfc">NFC</dt>
+  <dd>Communication sans contact à très courte distance. Sur Android, approcher le badge du dos du téléphone permet à l’application de le lire.</dd>
+  <dt id="rc522">RC522</dt>
+  <dd>Lecteur de badge fixé au miroir. C’est devant lui que vous présentez la carte pour déclencher une photo.</dd>
+  <dt id="session">Session</dt>
+  <dd>Ensemble des essayages associés à votre badge. Le bouton « Récupérer ma session » ouvre les photos correspondantes après lecture du badge.</dd>
+  <dt id="jpeg">JPEG et VGA</dt>
+  <dd>JPEG est le format du fichier photo que le miroir enregistre et que vous pouvez joindre à un e-mail. VGA indique ici ses dimensions, 640 × 480 pixels.</dd>
+</dl>
+
+## Connecter le miroir
+
+<dl className="definitions-miroir">
+  <dt id="iot">Objet connecté (IoT)</dt>
+  <dd>Objet qui échange des informations par un réseau. Ici, le miroir utilise Internet pour vérifier le badge et envoyer la photo. IoT est le sigle anglais d’« Internet des objets ».</dd>
+  <dt id="partage-de-connexion">Partage de connexion</dt>
+  <dd>Fonction qui permet au téléphone de créer un réseau Wi-Fi et de partager son accès à Internet. Le miroir rejoint ce réseau avec son nom et son mot de passe.</dd>
+  <dt id="reseau-local">Réseau local</dt>
+  <dd>Réseau sur lequel des appareils peuvent communiquer directement. L’iPhone l’utilise pour demander une lecture au miroir ; le miroir utilise Internet pour enregistrer la photo.</dd>
+  <dt id="ipv4">Adresse IPv4</dt>
+  <dd>Adresse d’un appareil sur le réseau, écrite en quatre groupes de chiffres séparés par des points. Dans l’app iPhone, recopiez celle qui suit « Adresse du miroir » sur l’ordinateur.</dd>
+  <dt id="url">URL, HTTP et HTTPS</dt>
+  <dd>Une URL est une adresse complète, comme celle de la page de statut du miroir. Son début indique le mode de communication : <code>http://</code> sur le réseau local du prototype, <code>https://</code> pour les échanges chiffrés avec le service en ligne.</dd>
+  <dt id="api">API</dt>
+  <dd>Point de contact d’un service pour un programme. Ici, l’application et le miroir contactent l’API pour vérifier un badge ou enregistrer et retrouver des photos.</dd>
+</dl>
+
+## Reconnaître les composants
+
+<dl className="definitions-miroir">
+  <dt id="esp32">ESP32-S3-CAM</dt>
+  <dd>Carte électronique qui exécute le programme du miroir. Elle coordonne le lecteur de badge, le voyant, le buzzer, la caméra et la connexion Wi-Fi.</dd>
+  <dt id="led-rgb">LED RGB et buzzer</dt>
+  <dd>La LED est le voyant. Ses trois canaux rouge, vert et bleu permettent d’afficher différentes couleurs. Le buzzer est le composant qui émet les bips du compte à rebours.</dd>
+  <dt id="gpio">Broche et GPIO</dt>
+  <dd>Une broche est un point de connexion électrique de la carte. Un numéro GPIO désigne une entrée ou sortie que le programme peut lire ou commander, par exemple celle qui allume le voyant rouge.</dd>
+  <dt id="spi">SPI</dt>
+  <dd>Mode de communication filaire entre la carte et le lecteur de badge. SCK donne le rythme, MOSI et MISO transportent les données, et SS sélectionne le lecteur. RST sert à le réinitialiser.</dd>
+  <dt id="masse">Masse (GND)</dt>
+  <dd>Point de référence électrique commun. Relier les masses du lecteur et de la carte leur donne la même référence pour échanger leurs signaux.</dd>
+  <dt id="psram">PSRAM</dt>
+  <dd>Mémoire de travail supplémentaire de la carte. La caméra y garde temporairement l’image à envoyer. « OPI PSRAM » est le réglage prévu pour la carte utilisée.</dd>
+  <dt id="flash">Mémoire flash et partitions</dt>
+  <dd>La mémoire flash conserve le programme même quand la carte est éteinte. Le réglage « Partition Scheme » indique comment répartir cet espace.</dd>
+</dl>
+
+## Installer et lire le programme
+
+<dl className="definitions-miroir">
+  <dt id="ide-arduino">IDE Arduino</dt>
+  <dd>Logiciel sur l’ordinateur qui permet d’ouvrir le programme, de le transférer sur la carte et de lire les messages qu’elle renvoie.</dd>
+  <dt id="sketch">Sketch et téléversement</dt>
+  <dd>Un sketch est un programme Arduino. Celui du miroir s’ouvre avec le fichier <code>fairest_one.ino</code>. « Téléverser » lance sa préparation puis son transfert sur la carte par USB.</dd>
+  <dt id="bibliotheque">Bibliothèque</dt>
+  <dd>Code réutilisable qui ajoute une fonction au programme. Par exemple, la bibliothèque MFRC522 permet au sketch de communiquer avec le lecteur de badge.</dd>
+  <dt id="cle-de-signature">Clé de signature du miroir</dt>
+  <dd>Valeur secrète partagée par le miroir et le service en ligne. Le miroir s’en sert pour signer ses messages et le service pour vérifier leur provenance.</dd>
+  <dt id="moniteur-serie">Moniteur série et bauds</dt>
+  <dd>Fenêtre de l’IDE Arduino où la carte affiche ses messages et reçoit ce que vous tapez. Les bauds règlent la vitesse de communication. Pour ce miroir, choisissez 115200 et la fin de ligne « New Line ».</dd>
+  <dt id="usb-uart">Port USB-UART</dt>
+  <dd>Connexion qui transmet les messages entre le port USB de l’ordinateur et la liaison série de la carte. Elle permet notamment de lire l’adresse Wi-Fi du miroir.</dd>
+  <dt id="outils-mobiles">Expo, SDK Android et Xcode</dt>
+  <dd>Expo sert à développer l’application Fairest One. Le SDK Android regroupe les outils de construction pour Android. Xcode est le logiciel du Mac utilisé pour préparer et signer la version iPhone.</dd>
+</dl>

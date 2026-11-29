@@ -6,6 +6,10 @@ description: Câblage, logique embarquée et code du prototype.
 
 # Électronique et Arduino
 
+:::note[Étape précédente du prototype]
+Cette page conserve nos essais avec l’ESP32-C6 et le Bluetooth. Pour reproduire le montage avec caméra, utilisez le [programme de l’ESP32-S3-CAM en Wi-Fi](./10-programme-arduino.md) et son [guide de mise en route](./12-mise-en-route.md).
+:::
+
 Le parcours matériel actuel utilise un **ESP32-C6**, un RC522, une LED RGB et un buzzer. L'iPhone communique en **BLE** avec le miroir et relaie les opérations vers l'API Vercel / Supabase. Le Wi-Fi de l'ESP32 et la Raspberry Pi ne sont pas utilisés. Les anciennes pistes ESP32-S3-CAM / ESP32-C3 restent des idées d'évolution.
 
 ## Affectation des broches
