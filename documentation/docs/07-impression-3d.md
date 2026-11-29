@@ -10,26 +10,35 @@ import TabItem from '@theme/TabItem';
 
 # Impression 3D
 
-La première impression nous a permis d’essayer les composants sur le socle. Pour la deuxième, nous avons corrigé les logements, ajouté deux pieds et adapté les paramètres d’impression. La [nomenclature](./02-bom.mdx) prévoyait du filament PLA.
+La première impression nous a permis d’essayer les [composants du miroir](./02-bom.mdx) sur le socle. Pour la deuxième, nous avons corrigé leurs logements et remplacé le socle large par deux pieds qui s’emboîtent à l’arrière du cadre.
+
+## Comparer les deux impressions
+
+Valérie a préparé les deux impressions dans **Ultimaker Cura**. Ce logiciel découpe le modèle en couches et estime la durée d’impression à partir de l’imprimante et des réglages choisis. D’après Valérie, ces estimations étaient proches des durées réelles.
+
+| Paramètre | V1 (FACE B) | V2 (cadre et pieds) |
+|---|---|---|
+| Imprimante (profil Cura) | Creality Ender-3 / Ender-3 V2 | Creality Ender-3 / Ender-3 V2 |
+| Matière | Filament PLA | Filament PLA |
+| Logiciel de tranchage | Ultimaker Cura | Ultimaker Cura |
+| Hauteur de couche | 0,20 mm | 0,20 mm |
+| Remplissage intérieur | **20 %** | **10 %** |
+| Supports d’impression | Aucun | Aucun |
+| Durée estimée par Cura | **10 h 40 min** | **11 h 42 min** |
+| Dimensions du miroir | 120 × 160 × 20 mm | 120 × 160 × 10 mm |
+| Maintien du miroir | Cadre inséré dans un socle large | Deux pieds arrière emboîtables |
+| Impression des pieds | Sans objet | Deux pièces séparées, imprimées en même temps que le cadre |
 
 <Tabs defaultValue="v1" queryString="version">
 <TabItem value="v1" label="V1">
 
 ## Le premier socle
 
-Nous avons conçu le premier socle à partir des dimensions disponibles avant la réception de tous les composants.
+Nous avons conçu le premier socle à partir des dimensions disponibles avant la réception de tous les composants. Le cadre devait s’insérer dans une base large, qui demandait davantage de filament.
 
-### Paramètres d’impression de la V1
+### Préparation dans Cura
 
-| Paramètre | Valeur V1 |
-|---|---|
-| Imprimante | À renseigner |
-| Matière utilisée | À confirmer |
-| Trancheur | À renseigner |
-| Hauteur de couche | À renseigner |
-| Remplissage | À renseigner |
-| Supports d’impression | À renseigner |
-| Durée d’impression | À renseigner |
+[![Dans Cura, la pièce FACE B occupe le centre du plateau. Le remplissage est réglé à 20 % et la durée estimée est de 10 h 40 min.](/img/impression-3d/cura-v1-face-b.png)](/img/impression-3d/cura-v1-face-b.png)
 
 ### Pièces imprimées
 
@@ -52,19 +61,13 @@ La conception du premier socle nous a pris environ douze heures. Il fallait ensu
 
 ## Le socle corrigé et ses deux pieds
 
-Nous avons remesuré les composants pour corriger leurs logements. Nous avons également imprimé deux pieds sur lesquels le socle peut tenir debout.
+Nous avons remesuré les composants pour corriger leurs logements. Pour utiliser moins de filament et faciliter l’assemblage, nous avons dessiné deux pieds indépendants qui s’emboîtent à l’arrière du miroir.
 
-### Paramètres d’impression de la V2
+### Préparation dans Cura
 
-| Paramètre | Valeur V2 |
-|---|---|
-| Imprimante | À renseigner |
-| Matière utilisée | À confirmer |
-| Trancheur | À renseigner |
-| Hauteur de couche | À renseigner |
-| Remplissage | À renseigner |
-| Supports d’impression | À renseigner |
-| Durée d’impression | À renseigner |
+[![Dans Cura, le cadre et les deux pieds sont disposés côte à côte sur le même plateau. Le remplissage est réglé à 10 % et la durée estimée est de 11 h 42 min.](/img/impression-3d/cura-v2-cadre-et-pieds.png)](/img/impression-3d/cura-v2-cadre-et-pieds.png)
+
+Valérie a imprimé les trois pièces en une seule fois. On distingue sur le plateau les deux pieds séparés du cadre, prêts à être emboîtés après l’impression.
 
 ### Pièces imprimées
 
