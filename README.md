@@ -1,5 +1,7 @@
 # Fairest One
 
+**Prototype final ESP32-S3-CAM et Wi-Fi.** Le [guide de reprise](documentation/docs/14-reprendre-le-projet.md) décrit le câblage, les comptes Supabase et Vercel, le téléversement Arduino et l’installation de l’application.
+
 Fairest One is a student Master 2 project about IoT and embedded systems for opticians.
 
 The goal is to prepare a connected smart mirror experience: a client tries several frames, the mirror captures each try-on, and the selected photos can later be sent by email.

@@ -19,6 +19,14 @@ const config: Config = {
   markdown: {
     mermaid: true,
   },
+  plugins: [
+    () => ({
+      name: 'arduino-source',
+      configureWebpack: () => ({
+        module: {rules: [{test: /\.(ino|h)$/, type: 'asset/source'}]},
+      }),
+    }),
+  ],
   themes: ['@docusaurus/theme-mermaid'],
   presets: [
     [
@@ -80,6 +88,7 @@ const config: Config = {
     prism: {
       theme: prismThemes.github,
       darkTheme: prismThemes.github,
+      additionalLanguages: ['cpp'],
     },
   } satisfies Preset.ThemeConfig,
 };

@@ -34,7 +34,7 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: '04 · Utiliser le miroir',
       collapsed: false,
-      items: ['programme-arduino', 'parcours-utilisateur', 'mise-en-route', 'glossaire'],
+      items: ['reprendre-le-projet', 'programme-arduino', 'mise-en-route', 'parcours-utilisateur', 'glossaire'],
     },
   ],
 };

@@ -199,6 +199,31 @@ table td {
   line-height: 1.5;
 }
 
+.theme-doc-markdown .capture-app {
+  max-width: 340px;
+  margin: 24px auto;
+}
+
+.theme-doc-markdown .capture-app--large {
+  max-width: 480px;
+}
+
+.theme-doc-markdown .capture-app img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  margin: 0 0 8px;
+  border: 1px solid #d7d4cc;
+}
+
+.capture-app figcaption {
+  color: #56544e;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
 .parcours-comparaison {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
