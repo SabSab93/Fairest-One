@@ -12,6 +12,11 @@ import Glossaire, {RepereGlossaire} from '@site/src/components/Glossaire';
 
 Pour installer Fairest One avec vos propres comptes et un nouveau miroir, commencez par le [guide de reprise](./14-reprendre-le-projet.md).
 
+## Supports A4 à imprimer {/* #supports-a4 */}
+
+- <a href="/supports/Affiche-Fairest-One-A4.pdf" download>Télécharger l’affiche A4 (PDF)</a> pour présenter Fairest One en magasin.
+- <a href="/supports/Mode-emploi-express-Fairest-One-A4.pdf" download>Télécharger le mode d’emploi express A4 (PDF)</a> pour guider les essayages sur Android et iPhone.
+
 ## 1. Lancer la démonstration
 
 Le miroir a déjà mémorisé le Wi-Fi et Fairest One est installé sur le téléphone. Si vous préparez un nouvel appareil, utilisez la [première configuration](#premiere-installation).
