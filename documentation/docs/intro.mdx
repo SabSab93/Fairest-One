@@ -13,7 +13,9 @@ L'idée est née d'une difficulté rencontrée par Valérie lors d'un essayage d
 
 Le prototype s'adresse ainsi aux clients d'un magasin d'optique pendant leurs essayages.
 
-Le parcours envisagé associe une adresse e-mail à une carte RFID/NFC. Devant le miroir, le client présente sa carte, déclenche une séquence de prise de vue et peut ensuite retrouver ses photos depuis une borne.
+Dans le prototype final, le client associe son e-mail à un badge NFC. Il présente le badge au miroir pour déclencher la photo, puis retrouve ses images dans Fairest One sur son téléphone.
+
+[Voir le prototype final en photos](./09-montage-final.md#prototype-final) · [Démarrer la démonstration](./12-mise-en-route.md)
 
 ## Documentation technique
 
@@ -35,11 +37,14 @@ Cette documentation technique présente la construction du prototype, depuis l'i
 | 12    | [Mettre le miroir et l’application en route](./12-mise-en-route.md) |
 | 13    | [Glossaire du miroir](./13-glossaire.mdx) |
 
-## Architecture envisagée
+## Architecture du prototype final
 
 ```text
-Application Flutter <-> Backend / API <-> ESP32
+Miroir ESP32-S3-CAM → Wi-Fi → API Vercel → stockage des photos dans Supabase
+Application Fairest One → API Vercel → galerie de la session
 ```
+
+En démo, Sabrina fournit le réseau Wi-Fi avec son iPhone. Sur iPhone, Fairest One demande la lecture du badge au miroir. Sur Android, l’application utilise le NFC du téléphone pour l’inscription et la récupération.
 
 ## Parcours de la documentation
 

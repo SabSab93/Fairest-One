@@ -2,13 +2,38 @@
 title: Montage et assemblage
 sidebar_position: 10
 hide_table_of_contents: true
-description: Du premier essai sur le socle imprimé à la deuxième version sur pieds.
+description: Le miroir assemblé en photos, du premier montage au prototype final sur pieds.
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # Montage et assemblage
+
+## Prototype final
+
+Nous avons monté les composants sur le cadre V2 et installé la surface réfléchissante. Les deux pieds emboîtés tiennent le miroir debout. La façade regroupe la caméra, le voyant, le buzzer et le repère où présenter le badge.
+
+<div className="media-grid media-grid--two photos-montage">
+  <figure>
+    <a href="/img/montage/final-face.jpg"><img src="/img/montage/final-face.jpg" alt="Façade réfléchissante du miroir final, posée verticalement sur ses deux pieds noirs." width="1260" height="1680" /></a>
+    <figcaption>Vue de face du miroir terminé.</figcaption>
+  </figure>
+  <figure>
+    <a href="/img/montage/final-installation.jpg"><img src="/img/montage/final-installation.jpg" alt="Miroir assemblé sur une table, avec son câble d’alimentation qui remonte derrière le cadre." width="1260" height="1680" loading="lazy" /></a>
+    <figcaption>Installation du prototype pour la démonstration.</figcaption>
+  </figure>
+  <figure>
+    <a href="/img/montage/final-facade-technique.jpg"><img src="/img/montage/final-facade-technique.jpg" alt="Façade avant la pose de la surface réfléchissante, avec la LED en haut à gauche, le buzzer à droite, la caméra au centre et le repère du badge en bas." width="1260" height="1680" loading="lazy" /></a>
+    <figcaption>Emplacement des composants avant la pose de la surface réfléchissante.</figcaption>
+  </figure>
+  <figure>
+    <a href="/img/montage/final-profil.jpg"><img src="/img/montage/final-profil.jpg" alt="Vue de profil du miroir sur ses deux pieds, avec la carte et les fils de connexion à l’arrière du cadre." width="1260" height="1680" loading="lazy" /></a>
+    <figcaption>Vue de profil du câblage et des supports du cadre.</figcaption>
+  </figure>
+</div>
+
+[Démarrer le miroir et faire un premier essayage](./12-mise-en-route.md).
 
 ## À la réception des composants
 
@@ -62,7 +87,7 @@ Pour la deuxième version, nous avons redimensionné les logements à partir des
 
 ### Montage des composants
 
-Le montage des composants sur ce deuxième socle reste à faire.
+Ce socle a servi au [montage du prototype final](#prototype-final).
 
 </TabItem>
 </Tabs>

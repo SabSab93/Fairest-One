@@ -93,12 +93,11 @@ export default function Home(): ReactNode {
 
         <section className={styles.budget}>
           <div>
-            <p className={styles.budgetLabel}>BOM · PROTOTYPE MINIMUM</p>
+            <p className={styles.budgetLabel}>Budget prévisionnel</p>
             <Heading as="h2">119,34 €</Heading>
           </div>
           <p>
-            63,55 € pour le miroir et 55,79 € pour la borne tablette, d’après
-            la nomenclature actuelle.
+            63,55 € pour le miroir et 55,79 € pour la borne tablette envisagée.
           </p>
           <Link to="/construction/bom">Voir les composants →</Link>
         </section>

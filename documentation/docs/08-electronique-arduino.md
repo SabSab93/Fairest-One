@@ -1,38 +1,25 @@
 ---
 title: Électronique et Arduino
 sidebar_position: 9
-description: Câblage, logique embarquée et code du prototype.
+description: Les composants et les connexions du miroir final.
 ---
 
 # Électronique et Arduino
 
-:::note[Étape précédente du prototype]
-Cette page conserve nos essais avec l’ESP32-C6 et le Bluetooth. Pour reproduire le montage avec caméra, utilisez le [programme de l’ESP32-S3-CAM en Wi-Fi](./10-programme-arduino.md) et son [guide de mise en route](./12-mise-en-route.md).
-:::
+Le prototype final repose sur un **ESP32-S3-CAM**. Cette carte pilote le lecteur de badges **RC522**, la **LED RGB**, le **buzzer** et la **caméra**. Elle utilise le Wi-Fi pour vérifier le badge auprès de l’API et transmettre la photo.
 
-Le parcours matériel actuel utilise un **ESP32-C6**, un RC522, une LED RGB et un buzzer. L'iPhone communique en **BLE** avec le miroir et relaie les opérations vers l'API Vercel / Supabase. Le Wi-Fi de l'ESP32 et la Raspberry Pi ne sont pas utilisés. Les anciennes pistes ESP32-S3-CAM / ESP32-C3 restent des idées d'évolution.
+## Du badge à la galerie
 
-## Affectation des broches
+1. Le RC522 lit le badge et l’ESP32 demande à l’API s’il est inscrit.
+2. La LED et le buzzer signalent l’essayage. La caméra prend un JPEG dès le premier bip.
+3. Le miroir envoie le JPEG au service en ligne. Fairest One l’affiche dans la galerie de la session lorsque le badge est relu.
 
-| Élément | GPIO |
-|---|---:|
-| LED rouge / verte / bleue | 5 / 6 / 4 |
-| Buzzer | 20 |
-| RC522 SS / RST | 10 / 3 |
-| SPI SCK / MOSI / MISO | 19 / 18 / 2 |
+Avec l’iPhone, l’application demande au miroir de lire le badge pour l’inscription et la récupération. Avec Android, ces deux opérations utilisent le NFC du téléphone. La prise de vue se déclenche au miroir dans les deux cas.
 
-Vérifier les couleurs réelles au test RGB de démarrage et la polarité de la LED. RC522 alimenté en 3,3 V, masse commune. Le câblage physique reste à tester.
+- [Voir l’électronique montée dans le prototype final](./09-montage-final.md#prototype-final).
+- [Consulter les broches, les réglages et le programme Arduino](./10-programme-arduino.md).
+- [Configurer le Wi-Fi et lancer l’essayage](./12-mise-en-route.md).
 
-## Code Arduino complet
+## Premier essai avec l’ESP32-C6
 
-Le programme versionné est `firmware/fairest_one/fairest_one.ino` à la racine du dépôt. Copier `config.example.h` vers `config.h` et renseigner les valeurs privées avant téléversement. Ne jamais publier ce fichier privé.
-
-Le guide complet est `docs/ble-integration.md` : audit, UUID du service BLE, protocole JSON fragmenté, configuration iPhone, migration Supabase à valider et tests avec deux cartes.
-
-## Fonctionnement
-
-Flutter obtient un défi temporaire du backend et arme le lecteur par BLE. Le RC522 lit l'UID ; le firmware signe cette lecture et la transmet à Flutter. Le backend décide de la reconnaissance au miroir. L’inscription et la récupération se font désormais directement avec le NFC de l’iPhone ; le guide correspondant est `docs/iphone-native-nfc.md`. L’ancien parcours entièrement BLE reste disponible avec `USE_PHONE_NFC=false`.
-
-Pour un essayage reconnu, Flutter autorise la capture : LED verte, deux bips, compte à rebours 3/2/1 et événement de capture simulée. Flutter enregistre le message côté backend. Une carte inconnue entraîne LED rouge et trois bips, sans capture. Déconnexion, annulation ou absence de réponse arrêtent l'opération. Retirer la carte entre deux lectures.
-
-Compilation logicielle et tests automatisés ne remplacent pas les essais du montage réel ; aucun flashage automatique n'est effectué.
+Le premier prototype utilisait un ESP32-C6 et une liaison Bluetooth avec l’application. Cette carte nous a servi à explorer la lecture des badges. Nous sommes passées à l’ESP32-S3-CAM pour intégrer la caméra et mettre en place le parcours Wi-Fi du prototype final. [Voir les composants reçus](./02-bom.mdx#composants-recus).
