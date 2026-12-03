@@ -5,6 +5,7 @@
 #include <SPI.h>
 #include <MFRC522.h>
 #include <WiFi.h>
+#include <Preferences.h>
 #include <NetworkClientSecure.h>
 #include <HTTPClient.h>
 #include <WebServer.h>
@@ -21,8 +22,8 @@
 #include "camera_s3.h"
 // GPIOs 38-40 share the microSD socket. Leave it empty with this external RGB LED.
 #define LED_RED 38
-#define LED_GREEN 39
-#define LED_BLUE 40
+#define LED_GREEN 40
+#define LED_BLUE 39
 #define BUZZER_PIN 47
 #define SS_PIN 21
 #define RST_PIN 14
@@ -152,10 +153,17 @@ int postToApi(const char *action, JsonDocument &reply) {
   return status;
 }
 
+void startPhotoCapture();
+
 void countdownSignal() {
   Serial.printf("Countdown: %d\n", countdown);
   rgb(false, false, true);
+  if (countdown == 3) startPhotoCapture();
   pulse(2000, 75);
+  if (countdown == 1) {
+    rgb(false, false, false);
+    phase = UPLOADING;
+  }
 }
 
 void beginAutonomousCapture() {
@@ -257,6 +265,8 @@ void startPhotoWorker() {
 }
 
 void checkPhotoResult() {
+  // The worker can finish while the autonomous countdown is still audible.
+  if (phase == COUNTDOWN) return;
   PhotoResult result;
   if (!photoUploadRunning || xQueueReceive(photoResults, &result, 0) != pdTRUE) return;
   photoUploadRunning = false;
@@ -267,7 +277,7 @@ void checkPhotoResult() {
   }
   if (autonomous) {
     rgb(false, true, false);
-    delay(150);
+    pulse(2600, 150);
     reset();
   } else {
     phase = WAIT_SAVE;
@@ -284,10 +294,12 @@ void startPhotoCapture() {
     token.toCharArray(job.token, sizeof(job.token));
     uid.toCharArray(job.uid, sizeof(job.uid));
     if (xQueueSend(photoJobs, &job, 0) == pdTRUE) {
-      phase = UPLOADING;
       photoUploadRunning = true;
-      rgb(false, false, false);
-      pulse(2600, 25);
+      if (!autonomous) {
+        phase = UPLOADING;
+        rgb(false, false, false);
+        pulse(2600, 25);
+      }
       return;
     }
   }
@@ -379,35 +391,76 @@ String readWifiLine() {
   }
 }
 
+bool joinWifi(const char *ssid, const char *password) {
+  WiFi.begin(ssid, password);
+  const uint32_t started = millis();
+  while (WiFi.status() != WL_CONNECTED && millis() - started < 25000) delay(250);
+  if (WiFi.status() == WL_CONNECTED) return true;
+  WiFi.disconnect();
+  return false;
+}
+
 void connectWifi() {
   WiFi.persistent(false);
   WiFi.mode(WIFI_STA);
   WiFi.setAutoReconnect(true);
-  while (WiFi.status() != WL_CONNECTED) {
+
+  Preferences settings;
+  const bool storageReady = settings.begin("fairest-wifi");
+  JsonDocument savedNetwork;
+  if (storageReady && settings.isKey("network")) {
+    if (deserializeJson(savedNetwork, settings.getString("network"))) savedNetwork.clear();
+  }
+  const char *savedSsid = savedNetwork["ssid"] | "";
+  const char *savedPassword = savedNetwork["password"] | "";
+  if (*savedSsid && *savedPassword) {
+    Serial.println("Connexion au Wi-Fi memorise.");
+    for (;;) {
+      if (joinWifi(savedSsid, savedPassword)) return;
+      Serial.println("Wi-Fi memorise indisponible. Nouvelle tentative, ou envoyez wifi pour changer de reseau.");
+      if (Serial.available()) {
+        String command = Serial.readStringUntil('\n');
+        command.trim();
+        if (command == "wifi") break;
+      }
+    }
+  }
+
+  for (;;) {
     Serial.println("Nom du partage de connexion :");
     const String ssid = readWifiLine();
     Serial.println("Mot de passe Wi-Fi :");
     const String password = readWifiLine();
-    WiFi.begin(ssid.c_str(), password.c_str());
-    uint32_t started = millis();
-    while (WiFi.status() != WL_CONNECTED && millis() - started < 25000) delay(250);
-    if (WiFi.status() != WL_CONNECTED) {
-      WiFi.disconnect();
+    if (!joinWifi(ssid.c_str(), password.c_str())) {
       Serial.println("Connexion echouee. Verifiez le partage de connexion.");
+      continue;
     }
+
+    // Store both values together, only after the network accepted them.
+    JsonDocument network;
+    network["ssid"] = ssid;
+    network["password"] = password;
+    String encoded;
+    serializeJson(network, encoded);
+    if (storageReady && settings.putString("network", encoded) == encoded.length()) {
+      Serial.println("Wi-Fi enregistre pour les prochains demarrages.");
+    } else {
+      Serial.println("Wi-Fi connecte, mais enregistrement impossible.");
+    }
+    return;
   }
 }
 
 void setup() {
   Serial.begin(115200);
   Serial.setTimeout(1000);
-  while (!Serial) delay(20);
   pinMode(LED_RED, OUTPUT); pinMode(LED_GREEN, OUTPUT); pinMode(LED_BLUE, OUTPUT);
   pinMode(BUZZER_PIN, OUTPUT); reset();
-  // Visual self-test: verify actual red, green, blue; change pin mapping if needed.
-  rgb(true, false, false); Serial.printf("RGB test: RED (GPIO%d)\n", LED_RED); delay(700);
-  rgb(false, true, false); Serial.printf("RGB test: GREEN (GPIO%d)\n", LED_GREEN); delay(700);
-  rgb(false, false, true); Serial.printf("RGB test: BLUE (GPIO%d)\n", LED_BLUE); delay(700);
+  // Hold each color long enough to check the wiring by eye.
+  constexpr uint32_t ledTestDuration = 3000;
+  rgb(true, false, false); Serial.printf("RGB test: RED (GPIO%d)\n", LED_RED); delay(ledTestDuration);
+  rgb(false, true, false); Serial.printf("RGB test: GREEN (GPIO%d)\n", LED_GREEN); delay(ledTestDuration);
+  rgb(false, false, true); Serial.printf("RGB test: BLUE (GPIO%d)\n", LED_BLUE); delay(ledTestDuration);
   reset();
   if (strlen(MIRROR_SIGNING_KEY) < 32 || String(MIRROR_SIGNING_KEY).startsWith("REPLACE_")) {
     Serial.println("Configure MIRROR_SIGNING_KEY in config.h first.");
@@ -474,14 +527,20 @@ void loop() {
       beginAutonomousCapture();
     }
   }
-  if (autonomous && phase == COUNTDOWN && millis() - tickStarted >= 200) rgb(false, false, false);
-  if (phase == COUNTDOWN && millis() - tickStarted >= 1000) {
-    tickStarted = millis(); countdown--;
-    if (autonomous) {
-      if (countdown > 0) countdownSignal();
-      else startPhotoCapture();
-    } else if (countdown > 0) Serial.printf("Countdown: %d\n", countdown);
-    else startPhotoCapture();
+  if (phase == COUNTDOWN) {
+    const uint32_t now = millis();
+    const uint32_t elapsed = now - tickStarted;
+    if (autonomous && elapsed >= 200) rgb(false, false, false);
+    if (elapsed >= 1000) {
+      tickStarted = now;
+      --countdown;
+      if (autonomous) {
+        countdownSignal();
+      } else {
+        Serial.printf("Countdown: %d\n", countdown);
+        if (countdown == 1) startPhotoCapture();
+      }
+    }
   }
   if ((phase == READING && millis() - phaseStarted > 35000) ||
       (phase == WAIT_RESULT && millis() - phaseStarted > 12000) ||

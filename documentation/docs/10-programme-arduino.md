@@ -18,16 +18,16 @@ L’<Glossaire terme="esp32">ESP32-S3-CAM</Glossaire> N16R8 pilote le lecteur RC
 
 | Composant | Repère sur le composant | <Glossaire terme="gpio">GPIO</Glossaire> de l’ESP32-S3 |
 | --- | --- | --- |
-| <Glossaire terme="led-rgb">LED RGB</Glossaire> | Rouge / vert / bleu | 38 / 39 / 40 |
+| <Glossaire terme="led-rgb">LED RGB</Glossaire> | Rouge / vert / bleu | 38 / 40 / 39 |
 | Buzzer | Signal | 47 |
 | RC522 | SDA (SS en mode <Glossaire terme="spi">SPI</Glossaire>) / RST | 21 / 14 |
 | RC522 | SCK / MOSI / MISO | 42 / 41 / 1 |
 
-Le RC522 est alimenté en 3,3 V avec une masse commune. Les GPIO 38 à 40 sont partagés avec le logement microSD de la carte. Laissez ce logement vide avec ce câblage. Au démarrage, le programme allume successivement le rouge, le vert et le bleu pour permettre de vérifier les trois fils.
+Le RC522 est alimenté en 3,3 V avec une masse commune. Les GPIO 38 à 40 sont partagés avec le logement microSD de la carte. Laissez ce logement vide avec ce câblage. Au démarrage, le programme allume successivement le rouge, le vert et le bleu pendant trois secondes chacun pour permettre de vérifier les trois fils.
 
 ## Du badge à la photo
 
-Au repos, le miroir attend un badge sur le RC522. Il en lit l’identifiant et demande à l’API si le badge est inscrit. Pour un badge reconnu, le miroir signale le compte à rebours **3, 2, 1** par la LED bleue et le buzzer. La caméra prend alors un JPEG, que l’ESP32 envoie par HTTPS. Le voyant passe brièvement au vert quand l’API confirme l’enregistrement. Un badge inconnu provoque un signal rouge et sonore et la séquence s’arrête avant la prise de vue.
+Au repos, le miroir attend un badge sur le RC522. Il en lit l’identifiant et demande à l’API si le badge est inscrit. Pour un badge reconnu, le miroir lance la prise de vue au premier bip, sur le **3**. Le décompte bleu **3, 2, 1** se poursuit pendant la capture et l’envoi du JPEG par HTTPS. Après le décompte, le voyant vert et un bip confirment l’enregistrement. Un badge inconnu provoque un signal rouge et sonore et la séquence s’arrête avant la prise de vue.
 
 Le fichier `camera_s3.h` configure la caméra pour produire les JPEG au format VGA et placer son tampon d’image en <Glossaire terme="psram">PSRAM</Glossaire>.
 

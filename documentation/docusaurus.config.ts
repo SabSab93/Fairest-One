@@ -56,6 +56,11 @@ const config: Config = {
           label: 'Journal de fabrication',
         },
         {
+          to: '/construction/mise-en-route',
+          position: 'left',
+          label: 'Mise en route',
+        },
+        {
           href: 'https://github.com/SabSab93/Fairest-One',
           label: 'GitHub',
           position: 'right',
