@@ -217,6 +217,18 @@ table td {
   margin: 0 auto;
 }
 
+.parcours-sequence {
+  max-height: 70vh;
+  margin-bottom: 1rem;
+  overflow: auto;
+  border: 1px solid #d2cfc7;
+}
+
+.parcours-sequence .docusaurus-mermaid-container > svg {
+  display: block;
+  max-width: none;
+}
+
 .theme-doc-markdown .lien-glossaire {
   color: #17566a;
   text-decoration: underline dotted;
