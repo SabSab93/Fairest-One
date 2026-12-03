@@ -58,4 +58,113 @@ Touchez une miniature pour l’agrandir. Vous pouvez ensuite envoyer vos photos 
 1. Touchez **Sélectionner** sous les photos souhaitées ou **Tout sélectionner**.
 2. Touchez **Envoyer par e-mail**. Vérifiez le destinataire et les photos jointes, puis confirmez l’envoi dans votre messagerie.
 
+## Diagramme de séquence
+
+<details>
+<summary>Voir les échanges entre le téléphone, le miroir et le serveur</summary>
+
+Le diagramme se lit de haut en bas. Faites défiler le schéma pour suivre les échanges.
+
+<div className="parcours-sequence" role="region" aria-label="Diagramme de séquence défilant" tabIndex={0}>
+
+```mermaid
+---
+config:
+  sequence:
+    useMaxWidth: false
+    wrap: true
+    width: 140
+    actorMargin: 38
+---
+sequenceDiagram
+    accTitle: De l’inscription du client à la libération du badge
+    accDescr: Échanges entre le client, Fairest One, le miroir ESP32-S3, l’API Vercel, Supabase, la messagerie et l’administrateur.
+
+    actor Client
+    participant App as Fairest One
+    participant Miroir as Miroir ESP32-S3
+    participant API as API Vercel
+    participant DB as Supabase
+    participant Mail as Messagerie du téléphone
+    actor Admin as Administrateur
+
+    Note over Client,DB: 1. Enregistrer le client
+    Client->>App: Ouvrir Nouveau client et saisir son e-mail
+    alt iPhone
+        App->>API: Demander un défi temporaire avec l’e-mail
+        API-->>App: Défi d’inscription
+        App->>Miroir: Activer le lecteur RC522 par Wi-Fi
+        Client->>Miroir: Présenter le badge
+        Miroir-->>App: Identifiant du badge et preuve signée
+        App->>API: Envoyer la lecture signée
+    else Android
+        Client->>App: Présenter le badge au dos du téléphone
+        App->>App: Lire le NFC et conserver un accès sécurisé
+        App->>API: Demander un défi avec l’e-mail et l’accès du téléphone
+        API-->>App: Défi d’inscription
+        App->>API: Envoyer l’identifiant du badge avec le défi
+    end
+    API->>DB: Vérifier l’e-mail et le badge, puis créer le client et sa session
+    API-->>App: Association confirmée ou doublon signalé
+    App-->>Client: Afficher le résultat
+
+    Note over Client,DB: 2. Prendre une photo
+    Client->>Miroir: Se placer face à la caméra et présenter le badge
+    Miroir->>API: Envoyer une lecture signée pour vérifier le badge
+    API->>DB: Rechercher le client et sa session active
+    alt Badge reconnu
+        API-->>Miroir: Autoriser la capture
+        Miroir->>Miroir: Déclencher la prise de vue au premier bip, sur le 3
+        Miroir->>API: Envoyer le JPEG dès la capture
+        API->>DB: Stocker le JPEG en privé et le rattacher à la session
+        API-->>Miroir: Enregistrement confirmé
+        Miroir-->>Client: Voyant vert et bip après le décompte et l’enregistrement
+    else Badge inconnu
+        API-->>Miroir: Refuser la capture
+        Miroir-->>Client: Voyant rouge et signal sonore
+    end
+
+    Note over Client,DB: 3. Récupérer les photos
+    Client->>App: Ouvrir Récupérer ma session
+    alt iPhone
+        App->>API: Demander un défi de récupération
+        API-->>App: Défi temporaire
+        App->>Miroir: Activer le lecteur par Wi-Fi
+        Client->>Miroir: Présenter le même badge
+        Miroir-->>App: Lecture signée
+        App->>API: Envoyer la lecture signée
+    else Android
+        Client->>App: Relire le badge avec le même téléphone et la même installation
+        App->>API: Ouvrir la demande avec l’accès conservé sur le téléphone
+        API-->>App: Défi temporaire
+        App->>API: Envoyer la lecture du badge avec le défi
+    end
+    API->>DB: Retrouver la session et générer les liens temporaires
+    API-->>App: Photos de la session
+    App-->>Client: Afficher la galerie
+
+    Note over Client,Mail: 4. Envoyer les photos
+    Client->>App: Sélectionner les photos et toucher Envoyer par e-mail
+    App->>DB: Télécharger les JPEG choisis via les liens temporaires
+    DB-->>App: JPEG sélectionnés
+    App->>Mail: Ouvrir l’e-mail prérempli avec les pièces jointes
+    Client->>Mail: Vérifier le destinataire et confirmer l’envoi
+
+    Note over App,Admin: 5. Réinitialiser la carte
+    Admin->>App: Se connecter à Administration
+    App->>API: Vérifier l’accès et demander la liste des clients
+    API-->>App: Clients et badges associés
+    Admin->>App: Choisir le client et confirmer Supprimer et libérer la carte
+    App->>API: Demander la réinitialisation du badge confirmé
+    API->>DB: Supprimer le client, ses sessions et ses références photo
+    API-->>App: Réinitialisation confirmée
+    App-->>Admin: Badge disponible pour un autre client
+```
+
+</div>
+
+La réinitialisation libère le badge et supprime le dossier client en base. Les fichiers JPEG restent dans le stockage privé.
+
+</details>
+
 </div>

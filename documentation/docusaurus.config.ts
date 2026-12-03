@@ -16,6 +16,10 @@ const config: Config = {
     defaultLocale: 'fr',
     locales: ['fr'],
   },
+  markdown: {
+    mermaid: true,
+  },
+  themes: ['@docusaurus/theme-mermaid'],
   presets: [
     [
       'classic',
